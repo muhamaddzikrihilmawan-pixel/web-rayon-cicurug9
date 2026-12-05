@@ -1,0 +1,247 @@
+/* Pola latar belakang halus untuk Hero Section */
+.hero-pattern {
+  background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Menyembunyikan scrollbar horizontal pada tab hari di mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Styling Tab Hari Piket */
+.hari-tab {
+  background-color: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+}
+
+.hari-tab:hover {
+  background-color: #ffedd5;
+}
+
+.hari-tab.active {
+  background-color: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+/* Animasi Modal Masuk */
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal {
+  animation: modalPop 0.2s ease-out forwards;
+}
+
+/* Transisi Kartu Struktur */
+.struktur-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.struktur-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(249, 115, 22, 0.15);
+}
+
+/* Mode Lihat (Menyembunyikan kontrol admin saat Mode Kelola dimatikan) */
+body.view-only .admin-only {
+  display: none !important;
+}
+
+.cloud-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cloud-status-disconnected {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.cloud-status-connecting {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.cloud-status-connected {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cloud-status-error {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+/* Penyesuaian permukaan dan teks untuk mode gelap. */
+body.dark-mode {
+  color: #e2e8f0;
+  color-scheme: dark;
+  background-color: #0f172a !important;
+}
+
+body.dark-mode header {
+  background-color: rgba(15, 23, 42, 0.94) !important;
+  border-color: #334155 !important;
+}
+
+body.dark-mode #beranda:not(.custom-hero-background) {
+  background-color: #7c2d12;
+  background-image: linear-gradient(135deg, #7c2d12, #9a3412, #78350f) !important;
+}
+
+body.dark-mode #backupPanel {
+  background-image: linear-gradient(to right, #1e293b, #334155) !important;
+  border-color: #475569 !important;
+}
+
+body.dark-mode .cloud-warning {
+  background-color: #3f351c !important;
+  border-color: #854d0e !important;
+  color: #fde68a !important;
+}
+
+body.dark-mode .cloud-status-disconnected {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+body.dark-mode .cloud-status-connecting {
+  background: #1e3a5f;
+  color: #bfdbfe;
+}
+
+body.dark-mode .cloud-status-connected {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+body.dark-mode .cloud-status-error {
+  background: #4c1d2b;
+  color: #fecdd3;
+}
+
+body.dark-mode #piket {
+  border-color: #334155 !important;
+}
+
+body.dark-mode [class~="bg-white"] {
+  background-color: #1e293b !important;
+}
+
+body.dark-mode [class~="bg-brand-50"],
+body.dark-mode [class~="bg-brand-50/50"],
+body.dark-mode [class~="bg-brand-50/70"],
+body.dark-mode [class~="bg-brand-50/90"],
+body.dark-mode [class~="bg-brand-100"],
+body.dark-mode [class~="bg-amber-50"] {
+  background-color: #273449 !important;
+}
+
+body.dark-mode [class~="bg-amber-100"],
+body.dark-mode [class~="bg-slate-100"] {
+  background-color: #334155 !important;
+}
+
+body.dark-mode [class~="bg-rose-50"] {
+  background-color: #3f1d2b !important;
+}
+
+body.dark-mode [class~="bg-rose-100"] {
+  background-color: #572334 !important;
+}
+
+body.dark-mode [class~="text-slate-900"] {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode [class~="text-slate-800"],
+body.dark-mode [class~="text-slate-700"],
+body.dark-mode [class~="text-slate-600"],
+body.dark-mode [class~="text-slate-500"] {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode [class~="text-slate-400"] {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode [class~="text-brand-700"],
+body.dark-mode [class~="text-brand-600"] {
+  color: #fdba74 !important;
+}
+
+body.dark-mode [class~="text-rose-700"] {
+  color: #fda4af !important;
+}
+
+body.dark-mode [class~="border-slate-100"],
+body.dark-mode [class~="border-slate-200"],
+body.dark-mode [class~="border-slate-300"],
+body.dark-mode [class~="border-brand-100"],
+body.dark-mode [class~="border-brand-200"],
+body.dark-mode [class~="border-brand-200/60"],
+body.dark-mode [class~="border-brand-200/70"],
+body.dark-mode [class~="border-brand-200/80"] {
+  border-color: #475569 !important;
+}
+
+body.dark-mode [class~="border-rose-200"] {
+  border-color: #9f1239 !important;
+}
+
+body.dark-mode .struktur-card.pembina-card {
+  background-image: linear-gradient(to right, #1e293b, #273449) !important;
+  border-color: #c2410c !important;
+  box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.3);
+}
+
+body.dark-mode input:not([type="checkbox"]):not([type="color"]),
+body.dark-mode select {
+  color: #e2e8f0;
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+body.dark-mode input::placeholder {
+  color: #94a3b8;
+}
+
+body.dark-mode .hari-tab {
+  background-color: #273449;
+  color: #fdba74;
+  border-color: #475569;
+}
+
+body.dark-mode .hari-tab:hover {
+  background-color: #334155;
+}
+
+body.dark-mode .hari-tab.active {
+  background-color: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+}
+
+body.dark-mode #toast > div {
+  background-color: #020617;
+  border-color: #475569;
+}

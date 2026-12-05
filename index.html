@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rayon Cicurug 9 | SMK Wikrama Bogor</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-brand-50/50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-brand-200/70 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Identity -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-brand-500/30 group-hover:scale-105 transition-transform">
+            C9
+          </div>
+          <div>
+            <span class="block font-extrabold text-slate-900 text-base sm:text-lg leading-tight">
+              Rayon Cicurug 9
+            </span>
+            <span class="block text-xs font-semibold text-brand-600 tracking-wide">
+              SMK WIKRAMA BOGOR
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+          <a href="#beranda" class="hover:text-brand-600 transition-colors">Beranda</a>
+          <a href="#struktur" class="hover:text-brand-600 transition-colors">Struktur Rayon</a>
+          <a href="#piket" class="hover:text-brand-600 transition-colors">Jadwal Piket</a>
+          <a href="#data-tools" class="hover:text-brand-600 transition-colors">Backup Data</a>
+        </nav>
+
+        <!-- Pengaturan Tampilan -->
+        <div class="flex items-center gap-3">
+          <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Ganti ke mode gelap" aria-pressed="false" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-brand-50 border border-brand-200 transition-all">
+            <i id="themeToggleIcon" data-lucide="moon" class="w-4 h-4"></i>
+            <span id="themeToggleText" class="hidden sm:inline">Mode Gelap</span>
+          </button>
+          <!-- Toggle Admin Mode -->
+          <button id="toggleAdminBtn" onclick="toggleAdminMode()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm border bg-brand-600 text-white border-brand-600 hover:bg-brand-700">
+            <i data-lucide="settings-2" class="w-4 h-4"></i>
+            <span id="adminBtnText">Mode Kelola: ON</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-brand-600 via-brand-500 to-amber-500 text-white py-14 sm:py-20">
+    <!-- Decorative Pattern -->
+    <div class="hero-pattern absolute inset-0 opacity-15 pointer-events-none"></div>
+    <div class="absolute -right-20 -top-20 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+            Sistem Informasi & Manajemen Rayon
+          </div>
+          
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Rayon Cicurug 9 <br />
+            <span class="text-amber-200">SMK Wikrama Bogor</span>
+          </h1>
+          
+          <p class="text-brand-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Wadah pembinaan karakter, kebersamaan lintas jurusan, dan kedisiplinan siswa wilayah Cicurug. Kelola struktur pengurus, seksi K5, hingga jadwal piket harian rayon secara mudah dan teratur.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#struktur" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-brand-700 font-bold text-sm shadow-lg hover:bg-brand-50 transition-all">
+              <i data-lucide="users" class="w-4 h-4"></i>
+              Lihat Struktur Rayon
+            </a>
+            <a href="#piket" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-800/40 hover:bg-brand-800/60 border border-white/30 text-white font-bold text-sm backdrop-blur-sm transition-all">
+              <i data-lucide="calendar-check" class="w-4 h-4"></i>
+              Jadwal Piket Harian
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Stats Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-6 shadow-xl space-y-5">
+            <div class="flex items-center justify-between border-b border-white/20 pb-3">
+              <span class="font-bold text-sm uppercase tracking-wider text-amber-100">Ringkasan Rayon</span>
+              <span class="text-xs bg-white/20 px-2.5 py-1 rounded-lg font-semibold">Wilayah Cicurug</span>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                <div id="statTotalSeksi" class="text-2xl sm:text-3xl font-extrabold">0</div>
+                <div class="text-xs text-brand-100 mt-1 font-medium">Jabatan / Seksi</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                <div id="statTotalPengurus" class="text-2xl sm:text-3xl font-extrabold">0</div>
+                <div class="text-xs text-brand-100 mt-1 font-medium">Pengurus Aktif</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                <div id="statTotalPiket" class="text-2xl sm:text-3xl font-extrabold">0</div>
+                <div class="text-xs text-brand-100 mt-1 font-medium">Siswa Terjadwal</div>
+              </div>
+            </div>
+
+            <div class="bg-brand-900/30 rounded-xl p-3.5 text-xs text-brand-50 flex items-start gap-2.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+              <p><em>"Ilmu yang Amaliah, Amal yang Ilmiah, Akhlakul Karimah"</em> — Budaya bersih, disiplin, dan kekeluargaan Rayon Cicurug 9.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: STRUKTUR RAYON DINAMIS -->
+  <section id="struktur" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600 bg-brand-100 px-3 py-1 rounded-full">
+          Organigram & Kepengurusan
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+          Struktur Rayon Cicurug 9
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1">
+          Kelola seksi, ubah nama jabatan/seksi, tambah pengurus lintas jurusan, serta atur urutan posisi sesuai kebutuhan.
+        </p>
+      </div>
+
+      <!-- Tombol Tambah Seksi Baru (Muncul saat Mode Kelola aktif) -->
+      <div class="admin-only flex flex-wrap gap-2.5">
+        <button onclick="openSeksiModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-500/25 transition-all">
+          <i data-lucide="folder-plus" class="w-4 h-4"></i>
+          + Tambah Seksi / Jabatan
+        </button>
+      </div>
+    </div>
+
+    <!-- Info Hint saat Mode Kelola Aktif -->
+    <div class="admin-only mb-6 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-xs sm:text-sm text-amber-900">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 text-brand-600 shrink-0"></i>
+        <span>
+          <strong>Tips Kelola:</strong> Gunakan tombol <strong>↑ / ↓</strong> untuk menggeser urutan struktur, klik ikon <strong>Pensil</strong> untuk mengubah nama struktur atau nama anggota, dan klik <strong>+ Tambah Nama</strong> untuk mengisi personel.
+        </span>
+      </div>
+    </div>
+
+    <!-- Container Daftar Struktur Rayon -->
+    <div id="strukturContainer" class="space-y-4">
+      <!-- Dirender otomatis oleh script.js -->
+    </div>
+  </section>
+
+  <!-- SECTION 2: JADWAL PIKET RAYON -->
+  <section id="piket" class="py-14 sm:py-20 bg-white border-y border-brand-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600 bg-brand-100 px-3 py-1 rounded-full">
+            Budaya K5 & Clean and Green
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+            Jadwal Piket Harian Rayon
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Pembagian tugas piket kebersihan dan ketertiban ruangan Rayon Cicurug 9 setiap hari Senin – Jumat.
+          </p>
+        </div>
+
+        <div class="admin-only flex flex-wrap gap-2.5">
+          <button onclick="resetChecklistPiket()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            Reset Centang Harian
+          </button>
+          <button onclick="openPiketModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-500/25 transition-all">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            + Input Siswa Piket
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tab Hari -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" id="hariTabs">
+        <button onclick="filterHari('Semua')" data-hari="Semua" class="hari-tab active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all">
+          Semua Hari (Senin–Jumat)
+        </button>
+        <button onclick="filterHari('Senin')" data-hari="Senin" class="hari-tab px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all">
+          Senin
+        </button>
+        <button onclick="filterHari('Selasa')" data-hari="Selasa" class="hari-tab px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all">
+          Selasa
+        </button>
+        <button onclick="filterHari('Rabu')" data-hari="Rabu" class="hari-tab px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all">
+          Rabu
+        </button>
+        <button onclick="filterHari('Kamis')" data-hari="Kamis" class="hari-tab px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all">
+          Kamis
+        </button>
+        <button onclick="filterHari('Jumat')" data-hari="Jumat" class="hari-tab px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all">
+          Jumat
+        </button>
+      </div>
+
+      <!-- Grid Jadwal Piket -->
+      <div id="piketContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dirender otomatis oleh script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: BACKUP & PENGATURAN DATA -->
+  <section id="data-tools" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="backupPanel" class="bg-gradient-to-r from-brand-100 to-amber-100 border border-brand-200 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="database" class="w-5 h-5 text-brand-600"></i>
+          Penyimpanan & Cadangan Data Rayon
+        </h3>
+        <p class="text-sm text-slate-700 max-w-2xl">
+          Perubahan tersimpan di perangkat ini. Hubungkan Supabase di bawah agar data rayon juga tersimpan bersama dan dapat diperbarui oleh perangkat lain.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <button onclick="exportDataJSON()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Unduh Backup (JSON)
+        </button>
+        <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 font-bold text-xs sm:text-sm cursor-pointer shadow-sm transition-all">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          Muat Data (JSON)
+          <input type="file" id="importFileInput" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+        </label>
+        <button onclick="resetAllToDefault()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm transition-all">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          Reset Default
+        </button>
+      </div>
+    </div>
+
+    <div id="sharedDataPanel" class="mt-6 bg-white border border-brand-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+            <i data-lucide="cloud" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Sinkronisasi Data Bersama</h3>
+            <p class="text-sm text-slate-600 mt-1">Hubungkan project Supabase agar perubahan pengurus tersimpan online dan diperbarui otomatis pada perangkat lain.</p>
+          </div>
+        </div>
+        <span id="sharedDataStatus" class="cloud-status cloud-status-disconnected" role="status" aria-live="polite">Belum terhubung</span>
+      </div>
+
+      <div class="cloud-warning rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 mb-5 text-sm text-amber-900">
+        <strong>Catatan akses:</strong> siapa pun dapat membaca, menambah, mengubah, dan menghapus data rayon; perubahan dapat ditimpa atau dihapus orang lain. Jangan masukkan kata sandi atau informasi pribadi. Gunakan hanya Supabase <em>anon/public key</em>, jangan pernah memakai <em>service_role key</em>.
+      </div>
+
+      <form onsubmit="configureSharedStorage(event)" class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label for="supabaseUrlInput" class="block text-xs font-bold uppercase text-slate-600 mb-2">Supabase Project URL</label>
+          <input id="supabaseUrlInput" type="url" required placeholder="https://project-id.supabase.co" autocomplete="url" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
+        </div>
+        <div>
+          <label for="supabaseAnonKeyInput" class="block text-xs font-bold uppercase text-slate-600 mb-2">Supabase anon/public key</label>
+          <input id="supabaseAnonKeyInput" type="password" required placeholder="Tempel anon/public key" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
+        </div>
+        <div class="md:col-span-2 flex flex-wrap items-center gap-3">
+          <button type="submit" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition-all">
+            <i data-lucide="cloud-cog" class="w-4 h-4"></i>
+            Hubungkan & Sinkronkan
+          </button>
+          <span class="text-xs text-slate-500">Pengaturan koneksi disimpan di browser ini dan perlu dimasukkan pada perangkat lain.</span>
+        </div>
+      </form>
+
+      <details class="mt-5 text-sm text-slate-600">
+        <summary class="font-bold text-brand-700 cursor-pointer">Cara menyiapkan tabel Supabase</summary>
+        <ol class="list-decimal pl-5 mt-3 space-y-1">
+          <li>Buat project Supabase dan buka <strong>SQL Editor</strong>.</li>
+          <li>Jalankan file <a href="supabase-setup.sql" download class="font-bold text-brand-700 underline">supabase-setup.sql</a> untuk membuat tabel dan akses publik.</li>
+          <li>Salin Project URL dan anon/public key dari pengaturan API, lalu tempel di atas.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="mt-6 bg-white border border-brand-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex items-start gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+          <i data-lucide="paintbrush" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Personalisasi Beranda</h3>
+          <p class="text-sm text-slate-600 mt-1">Ubah warna banner Beranda atau gunakan foto dari URL maupun perangkat Anda. Foto tersimpan di browser ini dan tidak masuk ke file backup rayon.</p>
+        </div>
+      </div>
+
+      <form onsubmit="applyBackground(event)" class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="backgroundColorInput" class="block text-xs font-bold uppercase text-slate-600 mb-2">Warna banner Beranda</label>
+          <div class="flex items-center gap-3">
+            <input id="backgroundColorInput" type="color" value="#ea580c" class="w-12 h-11 p-1 rounded-lg border border-slate-300 bg-white cursor-pointer" />
+            <span class="text-sm text-slate-500">Warna digunakan jika foto tidak dipilih.</span>
+          </div>
+        </div>
+        <div>
+          <label for="backgroundImageInput" class="block text-xs font-bold uppercase text-slate-600 mb-2">URL foto (opsional)</label>
+          <input id="backgroundImageInput" type="url" placeholder="https://contoh.com/foto.jpg" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
+        </div>
+        <div>
+          <label for="backgroundFileInput" class="block text-xs font-bold uppercase text-slate-600 mb-2">Atau unggah foto pribadi</label>
+          <input id="backgroundFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="block w-full text-sm text-slate-600 file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-brand-100 file:text-brand-700 file:font-bold hover:file:bg-brand-200" />
+          <p class="text-xs text-slate-500 mt-1">PNG, JPG, WEBP, atau GIF; maksimal 3 MB.</p>
+        </div>
+        <div class="flex flex-wrap items-end gap-2">
+          <button type="submit" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition-all">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            Terapkan ke Beranda
+          </button>
+          <button type="button" onclick="resetBackground()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            Reset Beranda
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-900 text-brand-100 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-extrabold text-white text-lg">Rayon Cicurug 9 – SMK Wikrama Bogor</div>
+        <p class="text-xs text-brand-200 mt-1">Ilmu yang Amaliah, Amal yang Ilmiah, Akhlakul Karimah.</p>
+      </div>
+      <div class="text-xs text-brand-300">
+        &copy; <span id="currentYear"></span> Pengurus Rayon Cicurug 9. Dibuat untuk kemajuan bersama.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: TAMBAH / UBAH NAMA STRUKTUR (SEKSI / JABATAN)    -->
+  <!-- ========================================================= -->
+  <div id="seksiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-brand-100 animate-modal">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="seksiModalTitle" class="text-lg font-extrabold text-slate-900">Tambah Seksi / Jabatan Baru</h3>
+        <button onclick="closeModal('seksiModal')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <form id="seksiForm" onsubmit="saveSeksi(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="editSeksiId" />
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nama Jabatan / Seksi Struktur *</label>
+          <input type="text" id="seksiNamaInput" required placeholder="Contoh: Seksi Kebersihan & K5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Deskripsi Singkat Tugas (Opsional)</label>
+          <input type="text" id="seksiDeskripsiInput" placeholder="Contoh: Mengkoordinasikan jadwal piket & kerapihan ruangan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Kategori Tingkatan</label>
+          <select id="seksiLevelInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium bg-white">
+            <option value="pembina">Pembina (Guru Pembimbing Rayon)</option>
+            <option value="inti">Pengurus Inti (Ketua / Wakil / Sekretaris / Bendahara)</option>
+            <option value="seksi" selected>Seksi / Bidang Rayon</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('seksiModal')" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-md">Simpan Struktur</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: TAMBAH / UBAH ANGGOTA DI DALAM STRUKTUR          -->
+  <!-- ========================================================= -->
+  <div id="anggotaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-brand-100 animate-modal">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="anggotaModalTitle" class="text-lg font-extrabold text-slate-900">Tambah Personel / Siswa</h3>
+        <button onclick="closeModal('anggotaModal')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <form id="anggotaForm" onsubmit="saveAnggota(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="targetSeksiId" />
+        <input type="hidden" id="editAnggotaId" />
+        
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nama Lengkap *</label>
+          <input type="text" id="anggotaNamaInput" required placeholder="Contoh: Muhammad Rizky Pratama" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Rombel / Keterangan Jabatan *</label>
+          <input type="text" id="anggotaRombelInput" required list="rombelSuggestions" placeholder="Contoh: PPLG XI-2 atau Guru Pembimbing" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium" />
+          <datalist id="rombelSuggestions">
+            <option value="PPLG X-1">
+            <option value="PPLG XI-1">
+            <option value="PPLG XII-1">
+            <option value="TJKT X-1">
+            <option value="TJKT XI-1">
+            <option value="TJKT XII-1">
+            <option value="DKV X-1">
+            <option value="DKV XI-1">
+            <option value="DKV XII-1">
+            <option value="MPLB X-1">
+            <option value="MPLB XI-1">
+            <option value="PMN X-1">
+            <option value="PMN XI-1">
+            <option value="HTL X-1">
+            <option value="KLN X-1">
+            <option value="Pembimbing Rayon">
+          </datalist>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('anggotaModal')" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-md">Simpan Nama</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: TAMBAH / UBAH SISWA KE JADWAL PIKET              -->
+  <!-- ========================================================= -->
+  <div id="piketModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-brand-100 animate-modal">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="piketModalTitle" class="text-lg font-extrabold text-slate-900">Input Siswa Jadwal Piket</h3>
+        <button onclick="closeModal('piketModal')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <form id="piketForm" onsubmit="savePiket(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="editPiketId" />
+        
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Pilih Hari Piket *</label>
+          <select id="piketHariInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-bold bg-white">
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nama Siswa *</label>
+          <input type="text" id="piketNamaInput" required placeholder="Contoh: Siti Nurhaliza" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Rombel (Jurusan & Kelas) *</label>
+          <input type="text" id="piketRombelInput" required list="rombelSuggestions" placeholder="Contoh: DKV X-2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Tugas Piket K5 *</label>
+          <input type="text" id="piketTugasInput" required list="tugasSuggestions" placeholder="Contoh: Menyapu & Merapikan Kursi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
+          <datalist id="tugasSuggestions">
+            <option value="Menyapu Lantai Ruangan Rayon">
+            <option value="Mengepel & Membersihkan Teras">
+            <option value="Merapikan Meja, Kursi & Papan Tulis">
+            <option value="Membuang Sampah & Cek Kebersihan Kaca">
+            <option value="Koordinator Piket & Rekap Absensi">
+          </datalist>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('piketModal')" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-md">Simpan Jadwal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-semibold border border-slate-700">
+      <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
+      <span id="toastMessage">Perubahan berhasil disimpan!</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
